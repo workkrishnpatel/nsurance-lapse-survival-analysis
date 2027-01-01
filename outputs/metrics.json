@@ -1,0 +1,374 @@
+{
+  "n_policies": 29317,
+  "n_panel_rows": 901821,
+  "n_panel_surrender_events": 11098,
+  "event_counts": {
+    "in_force": 14453,
+    "surrender": 11098,
+    "death": 1284,
+    "other": 2482,
+    "terminated": 14864
+  },
+  "censoring": {
+    "n_policies": 29317,
+    "n_inforce": 14453,
+    "n_surrender": 11098,
+    "n_death": 1284,
+    "n_other": 2482,
+    "n_terminated": 14864,
+    "censoring_rule": "Policies with termination.cause equal to in-force are treated as right censored at the recorded duration. Death and other exits are competing events and are censored only in the cause specific surrender models.",
+    "inforce_duration_min": 4.88,
+    "inforce_duration_max": 61.64,
+    "inforce_obs_end_min": "2010-05-13",
+    "inforce_obs_end_max": "2010-05-31",
+    "all_inforce_obs_end_in_may_2010": true,
+    "ended_obs_end_max": "2010-07-19",
+    "n_ended_obs_end_after_2010_05_31": 111,
+    "issue_date_min": "1995-01-02",
+    "issue_date_max": "2009-02-22",
+    "n_issue_year_2009": 1,
+    "djia_inforce_unique_values": [
+      -0.38
+    ],
+    "djia_equals_neg_0_38_iff_inforce": true,
+    "flags_match_cause": true
+  },
+  "cohort_split": {
+    "train_issue_year_max": 2003,
+    "n_train_policies": 25619,
+    "n_holdout_policies": 3698,
+    "n_train_panel_rows": 841255,
+    "n_holdout_panel_rows": 60566
+  },
+  "kaplan_meier_surrender": {
+    "n_events": 11098,
+    "n_cause_specific_censored": 18219,
+    "survival_at_quarter_8": 0.8659669929618466,
+    "surrender_km_probability_quarter_8": 0.13403300703815335,
+    "horizons": {
+      "4": {
+        "survival": 0.9201173946074939,
+        "surrender_probability": 0.07988260539250613
+      },
+      "8": {
+        "survival": 0.8659669929618466,
+        "surrender_probability": 0.13403300703815335
+      },
+      "12": {
+        "survival": 0.8224078183084891,
+        "surrender_probability": 0.17759218169151092
+      },
+      "20": {
+        "survival": 0.7559110150340932,
+        "surrender_probability": 0.2440889849659068
+      },
+      "40": {
+        "survival": 0.6190472762358157,
+        "surrender_probability": 0.3809527237641843
+      },
+      "60": {
+        "survival": 0.492593312896052,
+        "surrender_probability": 0.507406687103948
+      }
+    },
+    "censoring_definition": "Surrender is the event. In force, death, and other exits are treated as censored for the cause specific Kaplan Meier curve."
+  },
+  "nelson_aalen_surrender": {
+    "cumulative_hazard_quarter_8": 0.14390580537715358,
+    "cumulative_hazard_quarter_20": 0.279825831807349
+  },
+  "competing_risks": {
+    "cif_at_horizons": {
+      "surrender": {
+        "4": 0.07916908278473116,
+        "8": 0.13214326852800268,
+        "12": 0.1738373866192097,
+        "20": 0.23622584264270893,
+        "40": 0.3571223534356416,
+        "60": 0.4593368490380504
+      },
+      "death": {
+        "4": 0.005355254630419209,
+        "8": 0.010445607641065434,
+        "12": 0.015333101283524764,
+        "20": 0.023680594517607328,
+        "40": 0.04120890966120732,
+        "60": 0.05458126294410739
+      },
+      "other": {
+        "4": 0.009380223078759789,
+        "8": 0.01979799159912007,
+        "12": 0.0280637642725042,
+        "20": 0.04522072541763519,
+        "40": 0.07898817705678489,
+        "60": 0.10722028057391794
+      }
+    },
+    "cif_at_quarter_60": {
+      "surrender": 0.4593368490380504,
+      "death": 0.05458126294410739,
+      "other": 0.10722028057391794
+    },
+    "tail_note": "CIF after quarter 60 is unstable because few policies remain and one late surrender can move the estimate sharply. Reported curves and headline CIF values stop at quarter 60."
+  },
+  "cox": {
+    "concordance_full": 0.6180121950067751,
+    "concordance_holdout": 0.6043399579479101,
+    "partial_aic": 216303.29275781644,
+    "n_events": 11098,
+    "censoring_definition": "Event is surrender. In force policies are right censored at the recorded duration. Death and other terminations are treated as censored at their exit time for this cause specific Cox model.",
+    "ph_violations_p_lt_0_05": [
+      "acc.death.rider_Rider",
+      "annual.premium",
+      "issue_year",
+      "premium.frequency_InfraAnnual",
+      "underwriting.age_Old"
+    ],
+    "hazard_ratios": [
+      {
+        "feature": "annual.premium",
+        "coef": 0.161883,
+        "hazard_ratio": 1.175723,
+        "se(coef)": 0.007852,
+        "p": 0.0,
+        "hr_lower_95": 1.157768,
+        "hr_upper_95": 1.193957
+      },
+      {
+        "feature": "issue_year",
+        "coef": -0.073454,
+        "hazard_ratio": 0.929179,
+        "se(coef)": 0.003554,
+        "p": 0.0,
+        "hr_lower_95": 0.92273,
+        "hr_upper_95": 0.935673
+      },
+      {
+        "feature": "acc.death.rider_Rider",
+        "coef": -0.279813,
+        "hazard_ratio": 0.755925,
+        "se(coef)": 0.027667,
+        "p": 0.0,
+        "hr_lower_95": 0.716026,
+        "hr_upper_95": 0.798047
+      },
+      {
+        "feature": "gender_Male",
+        "coef": 0.092895,
+        "hazard_ratio": 1.097346,
+        "se(coef)": 0.018767,
+        "p": 1e-06,
+        "hr_lower_95": 1.057717,
+        "hr_upper_95": 1.138461
+      },
+      {
+        "feature": "premium.frequency_InfraAnnual",
+        "coef": 0.296867,
+        "hazard_ratio": 1.345637,
+        "se(coef)": 0.023296,
+        "p": 0.0,
+        "hr_lower_95": 1.285576,
+        "hr_upper_95": 1.408503
+      },
+      {
+        "feature": "premium.frequency_Other",
+        "coef": -0.25384,
+        "hazard_ratio": 0.775816,
+        "se(coef)": 0.035167,
+        "p": 0.0,
+        "hr_lower_95": 0.724143,
+        "hr_upper_95": 0.831176
+      },
+      {
+        "feature": "risk.state_Smoker",
+        "coef": -0.133539,
+        "hazard_ratio": 0.874993,
+        "se(coef)": 0.019731,
+        "p": 0.0,
+        "hr_lower_95": 0.841801,
+        "hr_upper_95": 0.909494
+      },
+      {
+        "feature": "underwriting.age_Old",
+        "coef": -0.349484,
+        "hazard_ratio": 0.705052,
+        "se(coef)": 0.028662,
+        "p": 0.0,
+        "hr_lower_95": 0.666537,
+        "hr_upper_95": 0.745793
+      },
+      {
+        "feature": "underwriting.age_Young",
+        "coef": -0.084294,
+        "hazard_ratio": 0.919161,
+        "se(coef)": 0.020342,
+        "p": 3.4e-05,
+        "hr_lower_95": 0.883235,
+        "hr_upper_95": 0.956548
+      },
+      {
+        "feature": "living.place_Other",
+        "coef": -0.04486,
+        "hazard_ratio": 0.956131,
+        "se(coef)": 0.022879,
+        "p": 0.049906,
+        "hr_lower_95": 0.914203,
+        "hr_upper_95": 0.999982
+      },
+      {
+        "feature": "living.place_WestCoast",
+        "coef": -0.163574,
+        "hazard_ratio": 0.849103,
+        "se(coef)": 0.050234,
+        "p": 0.001129,
+        "hr_lower_95": 0.769486,
+        "hr_upper_95": 0.936958
+      }
+    ],
+    "features_exclude_djia": true
+  },
+  "djia_sensitivity": {
+    "inforce_djia_constant": true,
+    "inforce_djia_value": -0.38,
+    "terminated_share_with_inforce_djia": 0.0,
+    "rule_djia_not_equal_sentinel_accuracy_for_termination": 1.0,
+    "auc_abs_djia_gap_for_any_termination": 1.0,
+    "auc_abs_djia_gap_for_surrender": 0.9006012192361629,
+    "note": "DJIA is excluded from primary models because the in force sentinel value identifies administrative censoring and therefore leaks termination timing.",
+    "cox_concordance_with_djia": 0.7333730145715606,
+    "cox_concordance_without_djia": 0.6180121950067751
+  },
+  "discrete_time": {
+    "features": [
+      "annual.premium",
+      "issue_year",
+      "policy_quarter",
+      "acc.death.rider",
+      "gender",
+      "premium.frequency",
+      "risk.state",
+      "underwriting.age",
+      "living.place",
+      "quarter_bin"
+    ],
+    "leakage_audit": {
+      "feature_columns": [
+        "annual.premium",
+        "issue_year",
+        "policy_quarter",
+        "acc.death.rider",
+        "gender",
+        "premium.frequency",
+        "risk.state",
+        "underwriting.age",
+        "living.place",
+        "quarter_bin"
+      ],
+      "forbidden_overlap": [],
+      "leakage_free": true,
+      "n_panel_rows": 901821,
+      "n_panel_surrender_events": 11098
+    },
+    "train": {
+      "split": "train",
+      "n_rows": 841255,
+      "n_events": 10516,
+      "auc": 0.6394905376931826,
+      "brier": 0.01230180673586211,
+      "mean_predicted": 0.012494982811293413,
+      "mean_observed": 0.012500371468817422
+    },
+    "holdout_panel": {
+      "split": "holdout",
+      "n_rows": 60566,
+      "n_events": 582,
+      "auc": 0.5715019136832823,
+      "brier": 0.009519822387896028,
+      "mean_predicted": 0.00734741865389052,
+      "mean_observed": 0.00960935178152759
+    },
+    "holdout_horizon_auc": 0.5703967206935545,
+    "holdout_horizon_brier": 0.068953933018511,
+    "holdout_eligible_n": 3277,
+    "holdout_eligible_surrenders": 245,
+    "top_decile_observed_rate": 0.12195121951219512,
+    "bottom_decile_observed_rate": 0.06402439024390244,
+    "mean_predicted_eligible": 0.0713349630840991,
+    "mean_observed_eligible": 0.07476350320415014,
+    "horizon_quarters": 8
+  },
+  "retention": {
+    "rule": "On the holdout issue cohort, review policies with infra annual premium frequency whose predicted eight quarter surrender probability is in the top quartile of that cohort.",
+    "holdout_risk_threshold": 0.08499492709034814,
+    "holdout_review_n_policies": 866,
+    "holdout_review_observed_surrenders_within_horizon": 81,
+    "holdout_review_expected_surrenders": 89.09217016990902,
+    "holdout_review_observed_horizon_surrender_rate": 0.09353348729792148,
+    "holdout_review_observed_surrenders_any_time": 226,
+    "causal_save_rate_claimed": false,
+    "note": "Expected counts are sums of predicted horizon probabilities. They are not estimates of surrenders prevented by outreach."
+  },
+  "retention_holdout_segments": [
+    {
+      "segment": "all_holdout",
+      "n_policies": 3698,
+      "observed_surrenders_within_horizon": 245,
+      "observed_horizon_surrender_rate": 0.066252,
+      "observed_surrenders_any_time": 582,
+      "expected_surrenders_model": 259.492152,
+      "mean_predicted_horizon_risk": 0.070171
+    },
+    {
+      "segment": "high_risk_top_quartile",
+      "n_policies": 925,
+      "observed_surrenders_within_horizon": 83,
+      "observed_horizon_surrender_rate": 0.08973,
+      "observed_surrenders_any_time": 238,
+      "expected_surrenders_model": 95.009669,
+      "mean_predicted_horizon_risk": 0.102713
+    },
+    {
+      "segment": "infra_annual",
+      "n_policies": 2138,
+      "observed_surrenders_within_horizon": 164,
+      "observed_horizon_surrender_rate": 0.076707,
+      "observed_surrenders_any_time": 403,
+      "expected_surrenders_model": 174.833278,
+      "mean_predicted_horizon_risk": 0.081774
+    },
+    {
+      "segment": "review_list",
+      "n_policies": 866,
+      "observed_surrenders_within_horizon": 81,
+      "observed_horizon_surrender_rate": 0.093533,
+      "observed_surrenders_any_time": 226,
+      "expected_surrenders_model": 89.09217,
+      "mean_predicted_horizon_risk": 0.102878
+    },
+    {
+      "segment": "infra_annual_and_first_horizon_surrender",
+      "n_policies": 164,
+      "observed_surrenders_within_horizon": 164,
+      "observed_horizon_surrender_rate": 1.0,
+      "observed_surrenders_any_time": 164,
+      "expected_surrenders_model": 14.371003,
+      "mean_predicted_horizon_risk": 0.087628
+    }
+  ],
+  "figures": {
+    "kaplan_meier": "fig01_kaplan_meier_surrender.png",
+    "nelson_aalen": "fig02_nelson_aalen_surrender.png",
+    "competing_risks": "fig03_competing_risk_cif.png",
+    "cox_hazard_ratios": "fig04_cox_hazard_ratios.png",
+    "ph_check": "fig05_proportional_hazards_check.png",
+    "duration_by_cause": "fig06_duration_by_cause.png",
+    "discrete_hazard": "fig07_discrete_hazard_holdout.png",
+    "calibration": "fig08_holdout_calibration.png",
+    "ranking": "fig09_holdout_risk_ranking.png",
+    "retention": "fig10_retention_segments.png",
+    "djia_leakage": "fig11_djia_leakage.png",
+    "issue_volume": "fig12_issue_volume_surrender.png"
+  },
+  "primary_models_exclude_djia": true,
+  "synthetic_rows_generated": false
+}

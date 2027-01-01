@@ -1,0 +1,24 @@
+{
+  "n_policies": 29317,
+  "n_inforce": 14453,
+  "n_surrender": 11098,
+  "n_death": 1284,
+  "n_other": 2482,
+  "n_terminated": 14864,
+  "censoring_rule": "Policies with termination.cause equal to in-force are treated as right censored at the recorded duration. Death and other exits are competing events and are censored only in the cause specific surrender models.",
+  "inforce_duration_min": 4.88,
+  "inforce_duration_max": 61.64,
+  "inforce_obs_end_min": "2010-05-13",
+  "inforce_obs_end_max": "2010-05-31",
+  "all_inforce_obs_end_in_may_2010": true,
+  "ended_obs_end_max": "2010-07-19",
+  "n_ended_obs_end_after_2010_05_31": 111,
+  "issue_date_min": "1995-01-02",
+  "issue_date_max": "2009-02-22",
+  "n_issue_year_2009": 1,
+  "djia_inforce_unique_values": [
+    -0.38
+  ],
+  "djia_equals_neg_0_38_iff_inforce": true,
+  "flags_match_cause": true
+}

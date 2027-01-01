@@ -1,0 +1,16 @@
+{
+  "bullets": [
+    "Analyzed 29,317 real US whole life policies and 901,821 derived policy quarter rows, with 11,098 observed surrenders.",
+    "Cause specific Cox concordance for surrender was 0.618 after censoring death, other exits, and in force policies.",
+    "Competing risk cumulative incidence of surrender reached 0.132 by quarter 8, above death and other exits in this book.",
+    "Holdout eight quarter ranking AUC was 0.570 on later issue cohorts using features known without termination fields.",
+    "Holdout review list of 866 infra annual high risk policies had 81 observed and 89.1 expected eight quarter surrenders."
+  ],
+  "char_counts": [
+    117,
+    113,
+    118,
+    115,
+    118
+  ]
+}
